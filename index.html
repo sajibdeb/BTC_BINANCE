@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BTC Futures Live Price</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.svg" class="btc-icon" alt="BTC"
+                    onerror="this.style.display='none'" />
+                <span>BTC / USDT</span>
+                <span class="badge">PERPETUAL</span>
+            </div>
+            <div class="status" id="status">
+                <span class="dot"></span>
+                <span id="status-text">Connecting…</span>
+            </div>
+        </header>
+
+        <!-- Main price -->
+        <section class="price-section">
+            <div class="price-label">Last Price</div>
+            <div class="price" id="price">—</div>
+            <div class="change-row">
+                <span class="change" id="change">—</span>
+                <span class="change-pct" id="change-pct">—</span>
+            </div>
+        </section>
+
+        <!-- Stats row -->
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-label">24h High</div>
+                <div class="stat-value up" id="high">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">24h Low</div>
+                <div class="stat-value down" id="low">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">24h Volume</div>
+                <div class="stat-value" id="volume">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Mark Price</div>
+                <div class="stat-value" id="mark">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Index Price</div>
+                <div class="stat-value" id="index">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Funding Rate</div>
+                <div class="stat-value" id="funding">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Open Interest</div>
+                <div class="stat-value" id="oi">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Best Bid</div>
+                <div class="stat-value up" id="bid">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Best Ask</div>
+                <div class="stat-value down" id="ask">—</div>
+            </div>
+        </section>
+
+        <!-- Mini chart -->
+        <section class="chart-section">
+            <div class="chart-header">
+                <span class="chart-title">Price History (last 60s)</span>
+                <span class="chart-refresh" id="refresh-count">Updates: 0</span>
+            </div>
+            <canvas id="chart" height="140"></canvas>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <span id="last-update">—</span>
+            <span>Binance Futures API · fapi.binance.com · 200ms refresh</span>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
